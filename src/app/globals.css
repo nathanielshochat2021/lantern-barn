@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  /* Cozy serif headings with balanced wrapping. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Strong, on-brand focus rings for keyboard users. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-lantern ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  /* Page width container used across sections. */
+  .container-barn {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Primary call-to-action button (amber lantern). */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lantern px-6 py-3 text-base font-semibold text-pine shadow-soft transition hover:bg-[#d2954a] hover:shadow-card active:translate-y-px;
+  }
+
+  /* Secondary / outline button on light backgrounds. */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-pine/25 bg-white/70 px-6 py-3 text-base font-semibold text-pine transition hover:border-pine/50 hover:bg-white;
+  }
+
+  /* Outline button that reads on dark (pine) backgrounds. */
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-6 py-3 text-base font-semibold text-cream transition hover:border-cream hover:bg-cream/10;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card ring-1 ring-ink/5;
+  }
+
+  /* Image zoom-on-hover wrapper. */
+  .media-zoom {
+    @apply overflow-hidden;
+  }
+  .media-zoom img {
+    @apply transition-transform duration-500 ease-out;
+  }
+  .media-zoom:hover img {
+    @apply scale-105;
+  }
+
+  .prose-barn {
+    @apply text-lg leading-relaxed text-ink/80;
+  }
+  .prose-barn p {
+    @apply mb-4;
+  }
+  .prose-barn h2 {
+    @apply mb-3 mt-8 text-2xl text-pine;
+  }
+  .prose-barn h3 {
+    @apply mb-2 mt-6 text-xl text-pine;
+  }
+  .prose-barn ul {
+    @apply mb-4 list-disc space-y-1 pl-6;
+  }
+  .prose-barn a {
+    @apply font-semibold text-clay underline underline-offset-2 hover:text-pine;
+  }
+}
