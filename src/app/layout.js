@@ -1,14 +1,22 @@
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Inter, Caveat } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-// Display serif for headings, Inter for body — wired to Tailwind via CSS vars.
+// Display serif for headings, Caveat for hand-lettered accents, Inter for body —
+// wired to Tailwind via CSS vars.
 const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-fraunces",
   axes: ["opsz", "SOFT"],
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-caveat",
+  weight: ["500", "600", "700"],
 });
 
 const inter = Inter({
@@ -63,7 +71,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${caveat.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
         {/* Skip link for keyboard / screen-reader users */}
         <a

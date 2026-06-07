@@ -11,11 +11,16 @@
     scroll-behavior: smooth;
   }
 
+  /* Aged-paper feel: warm base + a faint grain so nothing reads flat/corporate. */
   body {
     @apply bg-cream text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(rgba(90, 70, 50, 0.05) 1px, transparent 1px),
+      radial-gradient(rgba(90, 70, 50, 0.04) 1px, transparent 1px);
+    background-position: 0 0, 11px 11px;
+    background-size: 22px 22px, 22px 22px;
   }
 
-  /* Cozy serif headings with balanced wrapping. */
   h1,
   h2,
   h3,
@@ -24,46 +29,63 @@
     text-wrap: balance;
   }
 
-  /* Strong, on-brand focus rings for keyboard users. */
   :focus-visible {
     @apply outline-none ring-2 ring-lantern ring-offset-2 ring-offset-cream;
   }
 }
 
 @layer components {
-  /* Page width container used across sections. */
   .container-barn {
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
-  /* Primary call-to-action button (amber lantern). */
+  /* Hand-lettered eyebrow / accent label. */
+  .eyebrow {
+    @apply font-hand text-2xl font-semibold text-clay sm:text-3xl;
+    letter-spacing: 0.01em;
+  }
+
+  /* Stamped, screen-printed buttons: solid fill + inked outline, low shadow. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lantern px-6 py-3 text-base font-semibold text-pine shadow-soft transition hover:bg-[#d2954a] hover:shadow-card active:translate-y-px;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pine bg-lantern px-6 py-3 text-base font-semibold text-pine shadow-soft transition hover:bg-[#d6973f] active:translate-y-0.5;
   }
-
-  /* Secondary / outline button on light backgrounds. */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-pine/25 bg-white/70 px-6 py-3 text-base font-semibold text-pine transition hover:border-pine/50 hover:bg-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pine/70 bg-cream px-6 py-3 text-base font-semibold text-pine transition hover:bg-sand active:translate-y-0.5;
   }
-
-  /* Outline button that reads on dark (pine) backgrounds. */
   .btn-ghost-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/40 px-6 py-3 text-base font-semibold text-cream transition hover:border-cream hover:bg-cream/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream/70 px-6 py-3 text-base font-semibold text-cream transition hover:bg-cream/10 active:translate-y-0.5;
   }
 
+  /* Framed-print card: warm paper, inked border + thin inner keyline, flat shadow. */
   .card {
-    @apply rounded-2xl bg-white shadow-card ring-1 ring-ink/5;
+    @apply rounded-xl border-2 border-bark/30 bg-[#FCF7EB] shadow-card;
+  }
+  /* Double-rule "antique frame" wrapper for featured imagery. */
+  .frame-print {
+    @apply rounded-xl border-2 border-bark/40 bg-[#FCF7EB] p-2 shadow-frame;
+  }
+  .frame-print > * {
+    @apply rounded-lg ring-1 ring-bark/25;
   }
 
-  /* Image zoom-on-hover wrapper. */
   .media-zoom {
     @apply overflow-hidden;
   }
   .media-zoom img {
-    @apply transition-transform duration-500 ease-out;
+    @apply transition-transform duration-700 ease-out;
   }
   .media-zoom:hover img {
     @apply scale-105;
+  }
+
+  /* Woodcut divider: a hairline rule with a little breathing room for a motif. */
+  .rule-folk {
+    @apply flex items-center gap-4 text-pine/40;
+  }
+  .rule-folk::before,
+  .rule-folk::after {
+    content: "";
+    @apply h-px flex-1 bg-current;
   }
 
   .prose-barn {
@@ -82,6 +104,6 @@
     @apply mb-4 list-disc space-y-1 pl-6;
   }
   .prose-barn a {
-    @apply font-semibold text-clay underline underline-offset-2 hover:text-pine;
+    @apply font-semibold text-rust underline underline-offset-2 hover:text-pine;
   }
 }

@@ -3,53 +3,74 @@ import Image from "next/image";
 import {
   getSiteSettings,
   getUpcomingEvents,
-  getFeaturedProducts,
 } from "@/lib/content";
 import { imageUrl, imageAlt } from "@/sanity/image";
-import SectionHeading from "@/components/SectionHeading";
-import EventCard from "@/components/EventCard";
-import ProductCard from "@/components/ProductCard";
-import HoursCard from "@/components/HoursCard";
-import Gallery from "@/components/Gallery";
+import { formatEventBadge } from "@/lib/format";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import {
+  Fern,
+  Pines,
+  Sun,
+  Lantern,
+  CoffeeCup,
+  Mushroom,
+  Acorn,
+  River,
+  FolkDivider,
+} from "@/components/Botanical";
 
-// Feature tiles communicate "what is Lantern Barn" at a glance.
-const FEATURES = [
+// The home page is a SIGNPOST HUB: a short hero, then big easy-tap tiles that
+// send people straight to what they want (coffee/hours, events, shop, story),
+// a tight "this week" strip, and the newsletter. Minimal scrolling.
+
+// Big tappable destination tiles.
+const TILES = [
   {
-    title: "Coffee, done right",
-    body: "Small-batch espresso, pour-overs, and pastries — the heart of every morning.",
-    icon: "☕",
+    href: "/visit",
+    label: "Coffee & Hours",
+    blurb: "Pour-overs, pastries, when we're open, and how to find us.",
+    Icon: CoffeeCup,
+    color: "bg-pine text-cream",
+    accent: "text-lantern",
   },
   {
-    title: "Riverside seating",
-    body: "Pull up a chair on the deck or the lawn and let the Ottauquechee set the pace.",
-    icon: "🌊",
+    href: "/events",
+    label: "What's On",
+    blurb: "Vinyl mornings, open mics, riverside yoga, game nights.",
+    Icon: Sun,
+    color: "bg-rust text-cream",
+    accent: "text-cream",
   },
   {
-    title: "Events & games",
-    body: "Live music, yoga, vinyl mornings, and a game loft that's always open.",
-    icon: "🎲",
+    href: "/shop",
+    label: "The Shop",
+    blurb: "Mugs, candles, honey, coffee — goods from local makers.",
+    Icon: Mushroom,
+    color: "bg-ochre text-pine",
+    accent: "text-pine",
   },
   {
-    title: "Local makers",
-    body: "A shelf of Vermont-made goods — candles, honey, mugs, and more.",
-    icon: "🕯️",
+    href: "/about",
+    label: "Our Story",
+    blurb: "An old barn, a living river, a new gathering place.",
+    Icon: Acorn,
+    color: "bg-moss text-cream",
+    accent: "text-cream",
   },
 ];
 
 export default async function HomePage() {
-  const [site, events, products] = await Promise.all([
+  const [site, events] = await Promise.all([
     getSiteSettings(),
     getUpcomingEvents(3),
-    getFeaturedProducts(3),
   ]);
 
-  const heroSrc = imageUrl(site.heroImage, 2000);
+  const heroSrc = imageUrl(site.heroImage, 1800);
 
   return (
     <>
-      {/* ---------------- HERO ---------------- */}
-      <section className="relative">
+      {/* ---------------- HERO (compact) ---------------- */}
+      <section className="relative overflow-hidden border-b-2 border-bark/30">
         <div className="absolute inset-0">
           {heroSrc && (
             <Image
@@ -61,142 +82,109 @@ export default async function HomePage() {
               className="object-cover"
             />
           )}
-          {/* Warm gradient scrim for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-pine/85 via-pine/45 to-ink/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-pine via-pine/65 to-pine/35" />
+          {/* paper grain over the photo so it reads printed, not glossy */}
+          <div className="absolute inset-0 opacity-[0.12] [background-image:radial-gradient(rgba(0,0,0,0.5)_1px,transparent_1px)] [background-size:4px_4px]" />
         </div>
 
-        <div className="container-barn relative flex min-h-[72vh] flex-col justify-end py-16 sm:min-h-[78vh]">
-          <div className="max-w-2xl animate-fade-up text-cream">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-lantern">
-              Bridgewater, Vermont · on the Ottauquechee
-            </p>
-            <h1 className="text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-              {site.heroHeadline}
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-cream/90">
-              {site.heroSubhead}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/visit" className="btn-primary">
-                Visit the Barn
-              </Link>
-              <Link href="/events" className="btn-ghost-light">
-                See what&apos;s on
-              </Link>
-            </div>
+        {/* swaying hanging ferns, like dried plants in a cabin window */}
+        <Fern className="pointer-events-none absolute -top-2 left-6 h-28 w-auto origin-top text-cream/30 animate-sway sm:left-12 sm:h-40" />
+        <Fern className="pointer-events-none absolute -top-2 right-6 h-28 w-auto origin-top -scale-x-100 text-cream/30 animate-sway sm:right-12 sm:h-40" />
+
+        <div className="container-barn relative flex min-h-[58vh] flex-col items-center justify-center py-16 text-center sm:min-h-[62vh]">
+          <p className="eyebrow text-cream/90">Bridgewater, Vermont · on the river</p>
+          <h1 className="mt-1 max-w-3xl text-4xl font-semibold leading-[1.05] text-cream sm:text-6xl">
+            {site.heroHeadline}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-cream/90">{site.heroSubhead}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/visit" className="btn-primary">Visit the Barn</Link>
+            <Link href="/events" className="btn-ghost-light">See what&apos;s on</Link>
           </div>
         </div>
       </section>
 
-      {/* ---------------- WELCOME ---------------- */}
-      <section className="container-barn py-16 sm:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <SectionHeading
-            eyebrow="What is Lantern Barn?"
-            title="A warm place to gather, by the water."
-            lead={site.description}
-          />
-          <div className="grid grid-cols-2 gap-4">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="card p-5">
-                <div className="text-2xl" aria-hidden="true">{f.icon}</div>
-                <h3 className="mt-3 text-lg font-semibold text-pine">{f.title}</h3>
-                <p className="mt-1 text-sm text-ink/70">{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- UPCOMING EVENTS ---------------- */}
-      {events.length > 0 && (
-        <section className="bg-sand/60 py-16 sm:py-20">
-          <div className="container-barn">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading
-                eyebrow="Mark your calendar"
-                title="Upcoming at the barn"
-              />
-              <Link href="/events" className="btn-secondary">
-                All events
-              </Link>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {events.map((event) => (
-                <EventCard key={event._id} event={event} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ---------------- VISIT / CREDIBILITY ---------------- */}
-      <section className="container-barn py-16 sm:py-20">
-        <div className="grid items-start gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Plan your visit"
-              title="Find us on the river in Bridgewater."
-              lead="Easy to find, easier to stay a while. Free parking, dog-friendly, riverside seating, and good wifi when you need it."
-            />
-            <ul className="mt-6 grid grid-cols-2 gap-3 text-sm text-ink/75">
-              <li className="rounded-xl bg-sand/70 px-4 py-3">🐾 Dog-friendly patio</li>
-              <li className="rounded-xl bg-sand/70 px-4 py-3">🅿️ Free parking</li>
-              <li className="rounded-xl bg-sand/70 px-4 py-3">📶 Free wifi</li>
-              <li className="rounded-xl bg-sand/70 px-4 py-3">♿ Wheelchair accessible</li>
-            </ul>
-            <Link href="/visit" className="btn-primary mt-7">
-              Visit the Barn
+      {/* ---------------- SIGNPOST TILES (easy clicks) ---------------- */}
+      <section className="container-barn -mt-10 pb-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TILES.map(({ href, label, blurb, Icon, color, accent }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`group relative flex flex-col rounded-xl border-2 border-bark/30 p-6 shadow-card transition hover:-translate-y-1 ${color}`}
+            >
+              <Icon className={`h-12 w-auto ${accent} transition group-hover:rotate-[-6deg]`} />
+              <h2 className="mt-4 text-2xl font-semibold">{label}</h2>
+              <p className="mt-1 text-sm opacity-85">{blurb}</p>
+              <span className={`mt-4 font-hand text-xl ${accent}`}>this way &rarr;</span>
             </Link>
-          </div>
-          <HoursCard site={site} />
+          ))}
         </div>
       </section>
 
-      {/* ---------------- FEATURED SHOP ---------------- */}
-      {products.length > 0 && (
-        <section className="bg-sand/60 py-16 sm:py-20">
-          <div className="container-barn">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading
-                eyebrow="From the maker shelf"
-                title="Take a little Vermont home"
-              />
-              <Link href="/shop" className="btn-secondary">
-                Visit the shop
-              </Link>
-            </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
-                <ProductCard key={product._id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* ---------------- WELCOME (short) ---------------- */}
+      <section className="container-barn py-12 sm:py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <Lantern className="mx-auto h-12 w-auto text-clay" />
+          <p className="prose-barn mt-4 text-xl">{site.description}</p>
+        </div>
+        <FolkDivider motif="river" className="mx-auto mt-10 max-w-md" />
+      </section>
 
-      {/* ---------------- GALLERY STRIP ---------------- */}
-      {site.gallery?.length > 0 && (
-        <section className="container-barn py-16 sm:py-20">
-          <SectionHeading
-            eyebrow="A look around"
-            title="The barn, the river, the light"
-            className="mb-8"
-          />
-          <Gallery images={site.gallery} variant="strip" />
+      {/* ---------------- THIS WEEK (tight strip) ---------------- */}
+      {events.length > 0 && (
+        <section className="container-barn pb-14">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">on the calendar</p>
+              <h2 className="text-3xl font-semibold text-pine">This week at the barn</h2>
+            </div>
+            <Link href="/events" className="btn-secondary hidden sm:inline-flex">All events</Link>
+          </div>
+          <ul className="overflow-hidden rounded-xl border-2 border-bark/30 bg-[#FCF7EB]">
+            {events.map((event, i) => (
+              <li key={event._id} className={i > 0 ? "border-t-2 border-bark/15" : ""}>
+                <Link
+                  href={`/events/${event.slug}`}
+                  className="flex items-center gap-4 px-5 py-4 transition hover:bg-sand/60"
+                >
+                  <span className="flex w-16 shrink-0 flex-col items-center rounded-lg bg-pine px-2 py-1.5 text-center text-cream">
+                    <span className="font-hand text-lg leading-none">
+                      {formatEventBadge(event.startsAt).split(",")[0]}
+                    </span>
+                    <span className="text-sm font-semibold leading-tight">
+                      {formatEventBadge(event.startsAt).split(", ")[1]}
+                    </span>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-lg font-semibold text-pine">
+                      {event.title}
+                    </span>
+                    <span className="block truncate text-sm text-ink/60">
+                      {event.recurring ? `${event.recurring} · ` : ""}
+                      {event.location}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="font-hand text-xl text-clay">&rarr;</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/events" className="btn-secondary mt-5 w-full sm:hidden">All events</Link>
         </section>
       )}
 
       {/* ---------------- NEWSLETTER BAND ---------------- */}
       <section className="container-barn pb-20">
-        <div className="overflow-hidden rounded-3xl bg-pine px-6 py-12 text-cream shadow-card sm:px-12 sm:py-16">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold sm:text-4xl">
-              Become part of the barn.
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-cream/80">
-              Be first to hear about events, seasonal coffee, and new goods on the
-              shelf. Join the community list — we&apos;ll save you a seat.
+        <div className="relative overflow-hidden rounded-2xl border-2 border-bark/40 bg-pine px-6 py-12 text-cream shadow-frame sm:px-12 sm:py-14">
+          <Pines className="pointer-events-none absolute -bottom-2 -left-3 h-24 w-auto text-cream/15" />
+          <Pines className="pointer-events-none absolute -bottom-2 -right-3 h-24 w-auto -scale-x-100 text-cream/15" />
+          <div className="relative mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-lantern">pull up a chair</p>
+            <h2 className="text-3xl font-semibold sm:text-4xl">Become part of the barn.</h2>
+            <p className="mx-auto mt-3 max-w-xl text-cream/80">
+              Events, seasonal coffee, and new goods on the shelf — a friendly
+              note now and then. We&apos;ll save you a seat.
             </p>
             <NewsletterSignup variant="dark" className="mx-auto mt-7 max-w-lg" />
           </div>

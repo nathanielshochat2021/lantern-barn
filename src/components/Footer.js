@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import NewsletterSignup from "./NewsletterSignup";
+import { Fern } from "./Botanical";
 import { getSiteSettings } from "@/lib/content";
 
 // Server component: pulls site settings (hours, socials) from the content layer.
@@ -9,11 +10,12 @@ export default async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 bg-pine text-cream">
+    <footer className="relative mt-20 overflow-hidden border-t-2 border-bark/40 bg-pine text-cream">
       {/* Newsletter band */}
       <div className="border-b border-cream/10">
         <div className="container-barn grid gap-8 py-14 md:grid-cols-2 md:items-center">
           <div>
+            <p className="eyebrow text-lantern">stay in the loop</p>
             <h2 className="text-2xl font-semibold sm:text-3xl">
               Join the Lantern Barn community
             </h2>
@@ -24,6 +26,7 @@ export default async function Footer() {
           </div>
           <NewsletterSignup variant="dark" />
         </div>
+        <Fern className="pointer-events-none absolute right-4 top-6 hidden h-24 w-auto text-cream/10 lg:block" />
       </div>
 
       {/* Main footer */}

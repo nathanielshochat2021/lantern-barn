@@ -89,10 +89,16 @@ later requires **no code changes** — just environment variables.
 
 ### Design system
 
-Warm Vermont palette in `tailwind.config.js`: `cream`, `sand`, `pine`, `moss`,
-`river`, `lantern`, `clay`, `ink`. Fonts via `next/font/google` — **Fraunces**
-(display) and **Inter** (body). Rounded cards, soft shadows, sticky translucent
-header, pine footer, amber focus rings, balanced heading wrapping.
+Crunchy, cabin-y, woodcut **folk-art** direction. Earthy Vermont palette in
+`tailwind.config.js`: `cream` (aged paper), `sand`, `pine`, `moss`, `sage`,
+`river`, `lantern`, `ochre`, `clay`, `rust`, `bark`, `ink`. Fonts via
+`next/font/google` — **Fraunces** (display serif), **Caveat** (hand-lettered
+accents/eyebrows), and **Inter** (body). Paper-grain background texture,
+framed-print cards (inked borders + flat "stamped" shadows, not floaty), folk
+botanical line illustrations drawn in code (`src/components/Botanical.js` —
+ferns, sun, pines, mushrooms, lantern), woodcut dividers, amber focus rings.
+The home page is a compact **signpost hub** (short hero → big tap-tiles →
+"this week" strip → newsletter) to minimize scrolling.
 
 ### Swapping the logo
 

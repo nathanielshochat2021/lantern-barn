@@ -11,11 +11,7 @@ export default function SectionHeading({
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
   return (
     <div className={`max-w-2xl ${alignment} ${className}`}>
-      {eyebrow && (
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-clay">
-          {eyebrow}
-        </p>
-      )}
+      {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
       <Heading className="text-3xl font-semibold text-pine sm:text-4xl">
         {title}
       </Heading>
